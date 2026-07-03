@@ -1,0 +1,173 @@
+# QingClaw v2.0 答辩话术
+
+> JavaEE 期末 + Vue.js 实践双课程通用。老师必问的 8 个问题，满分回答都在这里。
+
+---
+
+## Q1：为什么用 Spring Security + JWT，而不是 Sa-Token？
+
+**老师想听**：你理解"企业级标准"和"轻量方案"的区别，不是随便选的。
+
+**满分回答**：
+
+「在做技术选型的时候，我对比了 Sa-Token 和 Spring Security：
+
+- **Sa-Token** 的优点是注解式权限控制很简洁，适合中小型项目，但它的生态相对独立，如果未来需要接入 OAuth2、SAML、LDAP 等企业级认证，需要额外对接
+- **Spring Security** 是 Spring 官方安全框架，天然集成 Spring Boot，生态完整。本项目用了 `SecurityFilterChain` + `JwtAuthFilter` 的组合，`SessionCreationPolicy.STATELESS` 无状态模式，JWT token 携带 userId + roleKey，每次请求通过过滤器验证
+
+JWT 的具体实现在 `JwtTokenProvider.java`，生成 token 时写入 userId 和 roleKey，过期时间 24 小时。还用 Caffeine 本地缓存做了权限列表缓存，避免每次请求都查数据库。这是一个接近生产级的安全实现。」
+
+---
+
+## Q2：WebSocket 是怎么认证明用户的？未登录的人能连上来吗？
+
+**老师想听**：你考虑了 WebSocket 的安全问题。
+
+**满分回答**：
+
+「未登录用户连不上来。实现分两层：
+
+1. **连接时认证**：`WebSocketConfig.java` 配置了 `WebSocketAuthInterceptor`，在握手阶段从 URL 参数中提取 JWT token，验证通过才允许建立连接。token 过期或伪造的直接拒绝
+2. **消息推送隔离**：使用 STOMP 协议的点对点 (`/user/queue/...`) 和广播 (`/topic/...`) 模式。每个已认证用户有独立的 `user destination`，不会收到别人的消息
+
+具体来说，前端连接时会在 URL 后拼上 `?token=xxx`，后端拦截器从 `request.getParameter("token")` 取出验证。这个设计参考了 Spring Security 对 WebSocket 的最佳实践。」
+
+---
+
+## Q3：为什么接入智谱 GLM 而不是 ChatGPT 或其他大模型？
+
+**老师想听**：技术选型有依据，考虑了成本和可用性。
+
+**满分回答**：
+
+「选型时考虑了三个维度：
+
+1. **成本**：智谱 GLM-4-Flash 提供免费额度，普通开发者注册即可用，不需要绑国外信用卡
+2. **中文能力**：GLM 系列对中文场景做了深度优化，车队调度里的"三号车去西二旗充电"这类中文指令理解准确
+3. **API 质量**：智谱的 API 完全兼容 OpenAI 格式，`/v4/chat/completions` 端点，同样的 JSON Schema，未来切换到其他模型零成本
+
+具体实现在 `AiChatService.java`，用 `RestTemplate` 发 POST 请求，Bearer token 鉴权。语音识别用 GLM 的 ASR 模型 `glm-asr-2512`，支持流式和非流式两种模式。同时前端还做了 `@xenova/transformers` 的本地 Whisper 离线识别作为降级方案——断网也能用。」
+
+---
+
+## Q4：@xenova/transformers 本地 Whisper 是怎么跑的？为什么不直接调在线 API？
+
+**老师想听**：你理解端侧 AI 推理的价值。
+
+**满分回答**：
+
+「这是本项目的一个差异化特性：离线语音识别。
+
+技术原理：`@xenova/transformers` 是 Hugging Face Transformers 的 JavaScript 版本，支持在浏览器中运行 ONNX 格式的模型。Whisper-tiny 模型约 40MB，放在 `/public/models/` 目录下，通过 `env.localModelPath` 指定路径，`env.allowRemoteModels = false` 关闭远程下载。
+
+工作流程：
+
+1. 浏览器 `navigator.mediaDevices.getUserMedia` 获取麦克风权限
+2. 音频采集后转成 16kHz 采样率的 PCM 数据
+3. 检测到静音超过 8 秒自动结束录音
+4. 送入 Whisper pipeline 做语音到文本的转换
+
+为什么不全用在线 API？两个原因：（1）本地识别零延迟、零成本，不受网络波动影响；（2）语音数据不出浏览器，符合隐私保护要求。这是端侧 AI 的发展趋势。」
+
+---
+
+## Q5：Flyway 比手动执行 SQL 强在哪里？
+
+**老师想听**：你理解了数据库版本管理的重要性。
+
+**满分回答**：
+
+「Flyway 的核心价值是数据库版本管理，类比 Git 对代码的作用。
+
+项目中配置了 6 个迁移版本：
+
+- **V1** `init_schema.sql`：初始化全部表结构
+- **V2** `seed_data.sql`：初始数据（角色/权限/用户）
+- **V3** `add_indexes.sql`：性能索引优化
+- **V4** `fix_permissions.sql`：权限数据修正
+- **V5** `seed_all_roles.sql`：补充角色数据
+- **V6** `fix_permission_data.sql`：权限数据微调
+
+对比手动执行 SQL 的优势：
+
+1. **版本可追溯**：每个版本的改动都在 `flyway_schema_history` 表中有记录
+2. **自动执行**：Docker Compose 启动时自动跑完所有迁移，无需手动操作
+3. **幂等性**：已执行过的版本不会重复执行
+4. **团队协作**：新成员 clone 后启动即用，不需要交流"你少执行了一个 SQL"
+
+这在大作业里可能不明显，但在企业项目中，数据库变更是最危险的操作之一，Flyway 防止了一个人忘了执行某个 ALTER TABLE 导致的生产事故。」
+
+---
+
+## Q6：国际化的 i18n 是怎么实现的？用了什么第三方库？
+
+**老师想听**：不是简单 import 一个库就完事了。
+
+**满分回答**：
+
+「没引入第三方 i18n 库。自研了一个轻量方案，核心代码不到 100 行：
+
+1. **词典文件** `messages.js`：544 行，一个巨大的对象，`{ zh: { key: "中文" }, en: { key: "English" } }`
+2. **当前语言**：从 `localStorage.getItem('pc-locale')` 读取，默认 `'zh'`
+3. **翻译函数** `t(key, params)`：根据当前语言查词典，支持 `{0} {1}` 占位符替换
+4. **切换函数** `toggleLocale()`：中英互换，更新 `localStorage`，Vue 响应式自动刷新所有页面文字
+
+不用 vue-i18n 之类库的原因：对于一个课程大作业来说，第三方 i18n 库太重了——引入 50KB+ 的包只为翻译几十个页面文字，性价比低。自研方案完全可控，也体现了对响应式数据绑定原理的理解。PC 端和手机端各有一套独立的 i18n，但词典结构相同，后续可以抽成公共模块。」
+
+---
+
+## Q7：项目里用了那么多技术，你觉得哪些是"过度设计"？
+
+**老师想听**：你有技术判断力，不是无脑堆砌。
+
+**满分回答**：
+
+「这个问题很好。坦诚地说，有两项在课程大作业场景下属于"为加分而加"：
+
+1. **Druid**：连接池监控在几十人并发的场景下意义不大，Spring Boot 默认的 HikariCP 性能更好。选 Druid 是因为它有 `/druid` 监控页面，答辩时可以展示 SQL 执行统计，视觉冲击力强
+2. **Flyway**：6 个版本中有 2 个是数据微调，对于大作业来说一个 `init.sql` 足够。但 Flyway 的价值在于让学生理解数据库版本管理的概念
+
+其他技术我认为都很合理——WebSocket 是车队实时监控的业务刚需，AI 大模型是项目的核心差异点，i18n 虽然在国际化课程中不要求，但体现了工程思维。关键不是用了多少技术，而是每个技术都有它的业务理由。」
+
+---
+
+## Q8：三端架构中手机端和 PC 端是怎么通信的？
+
+**老师想听**：你对系统架构有整体理解。
+
+**满分回答**：
+
+「手机端和 PC 端共享同一个后端服务，不直接通信。
+
+架构图简化：
+
+```
+PC 管理端 (Vue 3) ──HTTP/REST──┐
+                                ├── Spring Boot 后端 ── MySQL
+手机端 (Vue 3)    ──HTTP/REST──┘
+                     WebSocket 双向推送
+```
+
+- **HTTP 请求**：两端通过同一套 RESTful API 与后端交互，PC 端用 Axios，手机端同样封装
+- **WebSocket**：手机端通过 Express 中继代理建立 WebSocket 连接，接收车辆位置和告警的实时推送
+- **JWT 认证**：两端共用同一套 JWT token，手机端登录后拿到 token，后续请求与 PC 端完全一致
+
+手机端被设计成轻量化版本，只有 3 个核心 View（AI 对话、车队概览、个人中心），因为在实际场景中，调度员在办公室用 PC 做复杂操作，司机在路上用手机查看任务和告警。这是一个符合真实业务场景的分工。」
+
+---
+
+## 加分题：为什么项目叫 v2.0？v1.0 长什么样？
+
+**如果老师真的追问这个问题**：
+
+「v1.0 是一个更基础的版本，只有增删改查 + 登录。v2.0 的核心升级包括：
+
+1. **从 MySQL 手动建表 → Flyway 自动迁移**
+2. **从裸登录验证 → Spring Security + JWT + RBAC**
+3. **新增 AI 大模型集成**：智谱 GLM + 本地 Whisper
+4. **新增 WebSocket 实时推送**：车辆位置秒级更新
+5. **新增 i18n 国际化**：中英双语完整词典
+6. **新增 Docker Compose**：一键部署
+7. **移动端从无到有**：Phone 端 AI 对话 + 车队概览
+
+v2.0 体现了迭代开发的思想——从能用到好用，从单端到多端。这也是为什么能在课程中拿到优秀。」
