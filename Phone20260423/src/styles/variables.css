@@ -1,0 +1,42 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:root {
+  --bg: #0a0a1a;
+  --glass: rgba(255,255,255,0.08);
+  --glass-heavy: rgba(255,255,255,0.12);
+  --glass-border: rgba(255,255,255,0.15);
+  --text1: #f0f0f8;
+  --text2: #a0a0b8;
+  --text3: #606078;
+  --blue: #4a9eff;
+  --green: #4ade80;
+  --orange: #fbbf24;
+  --red: #f87171;
+  --purple: #c084fc;
+  --cyan: #22d3ee;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --z-bg: 0;
+  --z-noise: 1;
+  --z-main: 2;
+  --z-header: 60;
+  --z-nav: 100;
+  --z-modal: 150;
+  --z-login: 200;
+  --z-security: 250;
+  --z-toast: 300;
+}
+html {
+  font-size: 16px;
+  height: 100vh;
+  height: 100dvh;
+  scrollbar-color: rgba(255,255,255,0.15) transparent;
+  scrollbar-width: thin;
+}
+html::-webkit-scrollbar { width: 6px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+body { margin: 0; padding: 0; height: 100vh; height: 100dvh; overflow: hidden; background: #0a0a1a; }
+#app { height: 100vh; height: 100dvh; }
+@supports (height: 100dvh) {
+  html, body, #app { height: 100dvh; }
+}

@@ -1,0 +1,261 @@
+/* ====== Spring Physics 动画体系 ====== */
+/* 所有动画使用弹性缓动，有"重量感"和"弹性" */
+
+/* 淡入 — 弹性 */
+.anim-fade-in {
+  animation: animFadeIn var(--duration-enter) var(--ease-spring-gentle) both;
+}
+
+/* 从下方滑入 */
+.anim-slide-up {
+  animation: animSlideUp var(--duration-enter) var(--ease-spring) both;
+}
+
+/* 从右侧滑入 */
+.anim-slide-left {
+  animation: animSlideLeft var(--duration-enter) var(--ease-spring) both;
+}
+
+/* 缩放进入 */
+.anim-scale-in {
+  animation: animScaleIn var(--duration-enter) var(--ease-spring) both;
+}
+
+/* 光晕脉冲 */
+.anim-glow-pulse {
+  animation: animGlowPulse 3s ease-in-out infinite;
+}
+
+/* 悬浮浮动 */
+.anim-float {
+  animation: animFloat 6s ease-in-out infinite;
+}
+
+/* 扫描线 */
+.anim-scanline {
+  animation: animScanline 3s linear infinite;
+}
+
+/* 交错入场 — 对父容器应用，子元素自动延迟 */
+.anim-stagger-child > *:nth-child(1) { animation-delay: 0ms; }
+.anim-stagger-child > *:nth-child(2) { animation-delay: var(--stagger-1); }
+.anim-stagger-child > *:nth-child(3) { animation-delay: var(--stagger-2); }
+.anim-stagger-child > *:nth-child(4) { animation-delay: var(--stagger-3); }
+.anim-stagger-child > *:nth-child(5) { animation-delay: 200ms; }
+.anim-stagger-child > *:nth-child(6) { animation-delay: 250ms; }
+.anim-stagger-child > *:nth-child(7) { animation-delay: 300ms; }
+.anim-stagger-child > *:nth-child(8) { animation-delay: 350ms; }
+.anim-stagger-child > *:nth-child(n+9) { animation-delay: 400ms; }
+
+.anim-stagger-child > * {
+  animation: animSlideUp var(--duration-enter) var(--ease-spring) both;
+}
+
+/* 涟漪点击效果 */
+.anim-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.anim-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), rgba(255,255,255,0.15) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.anim-ripple:active::after {
+  opacity: 1;
+}
+
+/* 按钮悬停发光 */
+.anim-btn-glow {
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.anim-btn-glow:hover {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3), 0 0 40px rgba(0, 212, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.anim-btn-glow:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+}
+
+/* 卡片悬停提升 */
+.anim-card-hover {
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.anim-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 数字滚动效果 */
+.anim-number-pop {
+  animation: animNumberPop 0.4s var(--ease-spring);
+}
+
+@keyframes animNumberPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 状态指示灯呼吸 */
+.anim-status-breathe {
+  animation: animStatusBreathe 2s ease-in-out infinite;
+}
+
+@keyframes animStatusBreathe {
+  0%, 100% { opacity: 0.6; box-shadow: 0 0 0 0 currentColor; }
+  50% { opacity: 1; box-shadow: 0 0 8px 2px currentColor; }
+}
+
+/* 滑入高亮 — 新数据到达时 */
+.anim-highlight {
+  animation: animHighlight 1.5s var(--ease-out);
+}
+
+@keyframes animHighlight {
+  0% { background: rgba(0, 212, 255, 0.15); }
+  100% { background: transparent; }
+}
+
+/* 脉冲环 — 通知/告警 */
+.anim-pulse-ring {
+  position: relative;
+}
+
+.anim-pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid currentColor;
+  opacity: 0;
+  animation: animPulseRing 2s ease-out infinite;
+}
+
+@keyframes animPulseRing {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+/* ====== 关键帧定义 ====== */
+
+@keyframes animFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes animSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes animSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes animScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes animGlowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.25); }
+}
+
+@keyframes animFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes animScanline {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ====== 页面过渡 ====== */
+.page-enter-active {
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-out), filter 0.3s ease;
+}
+
+.page-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px) scale(0.99);
+  filter: blur(4px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: scale(0.99);
+}
+
+.page-enter-to,
+.page-leave-from {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* ====== 弹窗过渡 ====== */
+.dialog-enter-active {
+  animation: animScaleIn var(--duration-enter) var(--ease-spring);
+}
+
+.dialog-leave-active {
+  animation: animScaleOut var(--duration-exit) ease-out;
+}
+
+@keyframes animScaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* ====== 无障碍：减少动画 ====== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

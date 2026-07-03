@@ -1,0 +1,54 @@
+/*
+ * Tailwind v4 Theme Bridge
+ * Maps design tokens to Tailwind utility classes via @theme
+ * Must be imported AFTER tokens.css
+ */
+
+@theme {
+  /* Colors */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+
+  --color-status-green: var(--status-green);
+  --color-status-blue: var(--status-blue);
+  --color-status-orange: var(--status-orange);
+  --color-status-red: var(--status-red);
+
+  --color-bg-base: var(--bg-base);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-card: var(--bg-card);
+  --color-bg-overlay: var(--bg-overlay);
+  --color-bg-glass: var(--bg-glass);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-disabled: var(--text-disabled);
+
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-border-accent: var(--border-accent);
+
+  /* Spacing */
+  --spacing-sp-1: var(--sp-1);
+  --spacing-sp-2: var(--sp-2);
+  --spacing-sp-3: var(--sp-3);
+  --spacing-sp-4: var(--sp-4);
+  --spacing-sp-5: var(--sp-5);
+  --spacing-sp-6: var(--sp-6);
+  --spacing-sp-8: var(--sp-8);
+  --spacing-sp-10: var(--sp-10);
+  --spacing-sp-12: var(--sp-12);
+
+  /* Border Radius */
+  --radius-r-sm: var(--radius-sm);
+  --radius-r-md: var(--radius-md);
+  --radius-r-lg: var(--radius-lg);
+  --radius-r-xl: var(--radius-xl);
+
+  /* Typography */
+  --font-family-display: var(--font-display);
+  --font-family-sans: var(--font-sans);
+  --font-family-mono: var(--font-mono);
+}

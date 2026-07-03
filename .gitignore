@@ -1,0 +1,64 @@
+# 环境变量文件
+.env
+.env.properties
+.env.local
+.env.*.local
+
+# 日志文件
+*.log
+
+# 构建产物
+build/
+target/
+claw-server/build/
+claw-server/target/
+.gradle/
+claw-server/.gradle/
+JavaEEWeb03/target/
+JavaEEWeb03/build/
+
+# Java编译产物
+*.class
+*.jar
+*.war
+
+# IDE配置
+.idea/
+*.iml
+.vscode/
+
+# 临时文件
+full-body.json
+full-request.json
+proxy-log.txt
+package-lock.json
+
+# 备份文件
+*.tar.gz
+*.zip
+
+# 遗留项目（已废弃）
+JavaEEWeb03/
+demo20260530/
+demo20260530-2/
+
+# Maven发行版（不应提交到仓库）
+apache-maven-3.9.6/
+
+# 前端依赖
+node_modules/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# Word 临时文件
+~$*
+
+# IDE 工具内部目录
+.arts/
+.codeartsdoer/
+.uploads/
+
+# 工具快照
+.merkle-snapshot.json

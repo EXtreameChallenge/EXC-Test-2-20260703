@@ -1,0 +1,946 @@
+/*
+ * QingClaw Design Tokens — Vercel Dark Edition
+ * Philosophy: Pure black/white, minimal, zero glow, blue accent only
+ */
+
+:root {
+  /* ─── Color: Vercel Brand (Dark) ─── */
+  --accent: #e5e5e5;
+  --accent-hover: #fafafa;
+  --accent-muted: rgba(229, 229, 229, 0.08);
+
+  /* ─── Neon Aliases → Vercel Blue Accent ─── */
+  --neon-blue: #3a81f6;
+  --neon-cyan: #91c5ff;
+  --neon-teal: #3a81f6;
+  --neon-purple: #a1a1a1;
+  --neon-pink: #ff6467;
+  --neon-magenta: #ff6467;
+  --neon-lime: #8ca06f;
+  --neon-yellow: #ff9500;
+  --neon-coral: #ff6467;
+  --neon-indigo: #3a81f6;
+  --neon-amber: #ff9500;
+
+  /* ─── Color: Status (Vercel) ─── */
+  --status-green: #8ca06f;
+  --status-blue: #3a81f6;
+  --status-teal: #2563ef;
+  --status-orange: #ff9500;
+  --status-red: #ff6467;
+  --status-pink: #ff6467;
+  --status-purple: #a1a1a1;
+  --status-yellow: #ff9500;
+  --status-lime: #8ca06f;
+
+  /* ─── Color: Surface (Semi-transparent Black) ─── */
+  --bg-base: #0a0a0a;
+  --bg-raised: #171717;
+  --bg-card: #171717;
+  --bg-overlay: #262626;
+  --bg-glass: rgba(23, 23, 23, 0.7);
+  --bg-glass-heavy: rgba(10, 10, 10, 0.75);
+
+  /* ─── Background Gradient — minimal ─── */
+  --bg-gradient: #0a0a0a;
+
+  /* ─── Blur — glassmorphism ─── */
+  --blur-light: 8px;
+  --blur: 16px;
+  --blur-heavy: 24px;
+
+  /* ─── Color: Text (Vercel Dark) ─── */
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1a1;
+  --text-tertiary: #737373;
+  --text-disabled: #525252;
+
+  /* ─── Color: Border (Vercel Dark) ─── */
+  --border: #282828;
+  --border-hover: #404040;
+  --border-accent: #737373;
+
+  /* ─── Glow — all zero (Vercel: no glow) ─── */
+  --glow-blue: none;
+  --glow-cyan: none;
+  --glow-teal: none;
+  --glow-purple: none;
+  --glow-pink: none;
+  --glow-amber: none;
+  --glow-intense: none;
+
+  /* ─── Spacing (4px grid) ─── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* ─── Radius (Vercel: 8px universal) ─── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+
+  /* ─── Shadow (Vercel: subtle dark) ─── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+  /* ─── Typography (Vercel: Geist) ─── */
+  --font-display: 'Geist', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', 'Fira Code', monospace;
+  --font-artistic: 'Long Cang', 'Zhi Mang Xing', cursive;
+
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 24px;
+  --text-3xl: 36px;
+  --text-4xl: 48px;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  /* ─── Animation (Vercel: fast, no spring) ─── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-enter: 200ms;
+  --duration-exit: 150ms;
+
+  /* ─── Stagger Delay ─── */
+  --stagger-1: 50ms;
+  --stagger-2: 100ms;
+  --stagger-3: 150ms;
+
+  /* ─── Layout ─── */
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 64px;
+  --header-height: 56px;
+
+  /* ─── Z-index ─── */
+  --z-sidebar: 100;
+  --z-header: 200;
+  --z-dropdown: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Light Theme — Claude (Anthropic Design)
+   Independent design language: warm terracotta brand, Newsreader serif, Poppins sans
+   ═══════════════════════════════════════════════════════════════════════ */
+.orbit-theme-light {
+  /* ─── Surface — warm cream semi-transparent ─── */
+  --bg-base: #f5f4ee;
+  --bg-raised: #faf9f5;
+  --bg-card: #faf9f5;
+  --bg-overlay: #faf9f5;
+  --bg-glass: rgba(250, 249, 245, 0.7);
+  --bg-glass-heavy: rgba(235, 235, 235, 0.75);
+
+  /* Background Gradient — subtle warm */
+  --bg-gradient:
+    radial-gradient(circle at top left, hsla(24, 50%, 80%, 0.08), transparent 40%),
+    linear-gradient(180deg, #f5f4ee 0%, #ebe9e0 100%);
+
+  /* ─── Text — warm black (Claude text-50: #1b1b19, text-200: #46443b) ─── */
+  --text-primary: #1b1b19;
+  --text-secondary: #3d3d3a;
+  --text-tertiary: #6e6d68;
+  --text-disabled: #b7b5a9;
+
+  /* ─── Border — warm gray (Claude sidebar-border: #ebebeb, border-300: #3e3e38 for dark, invert for light) ─── */
+  --border: #e2e0d8;
+  --border-hover: #c3c0b6;
+  --border-accent: #d97757;
+
+  /* ─── Accent — terracotta brand (Claude brand-500: #d97757) ─── */
+  --accent: #d97757;
+  --accent-hover: #c96442;
+  --accent-muted: rgba(217, 119, 87, 0.1);
+
+  /* ─── Secondary — muted warm (Claude secondary: #e9e6dc, muted-foreground: #b7b5a9) ─── */
+  --neon-blue: #c96442;
+  --neon-purple: #9c87f5;
+  --neon-cyan: #2f2b48;
+  --neon-teal: #8ca06f;
+  --neon-pink: #ef4444;
+  --neon-magenta: #ef4444;
+  --neon-lime: #8ca06f;
+  --neon-yellow: #d97757;
+  --neon-coral: #b05730;
+  --neon-indigo: #9c87f5;
+  --neon-amber: #d97757;
+
+  /* ─── Status colors — Claude palette ─── */
+  --status-green: #8ca06f;
+  --status-blue: #c96442;
+  --status-teal: #6e8b5e;
+  --status-orange: #d97757;
+  --status-red: #ef4444;
+  --status-pink: #ef4444;
+  --status-purple: #9c87f5;
+  --status-yellow: #d97757;
+  --status-lime: #8ca06f;
+
+  /* ─── Glow — zero on light ─── */
+  --glow-blue: none;
+  --glow-cyan: none;
+  --glow-teal: none;
+  --glow-purple: none;
+  --glow-pink: none;
+  --glow-amber: none;
+  --glow-intense: none;
+
+  /* ─── Blur — glassmorphism on light ─── */
+  --blur-light: 8px;
+  --blur: 16px;
+  --blur-heavy: 24px;
+
+  /* ─── Shadows — soft warm (Claude style: subtle warm shadows) ─── */
+  --shadow-sm: 0 1px 2px rgba(27, 27, 25, 0.04);
+  --shadow-md: 0 4px 12px rgba(27, 27, 25, 0.06);
+  --shadow-lg: 0 12px 40px rgba(27, 27, 25, 0.08);
+
+  /* ─── Typography — Newsreader serif + Poppins sans (Claude fonts) ─── */
+  --font-display: 'Newsreader', Georgia, ui-serif, serif;
+  --font-sans: 'Poppins', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+  --font-artistic: 'Long Cang', 'Zhi Mang Xing', cursive;
+
+  /* ─── Radius — medium rounded (Claude: 8/12/16/20px) ─── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* ─── Animation — smooth, no spring ─── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-enter: 200ms;
+  --duration-exit: 150ms;
+
+  /* ─── Letter spacing ─── */
+  --tracking-normal: 0.01em;
+
+  /* ─── Spacing unit ─── */
+  --spacing: 4px;
+}
+
+/* ─── Light Theme: Claude Component Styles ─── */
+
+/* Global: disable all glow box-shadows */
+.orbit-theme-light .ai-pulse-dot,
+.orbit-theme-light .icon-blue,
+.orbit-theme-light .icon-green,
+.orbit-theme-light .icon-orange,
+.orbit-theme-light .icon-red,
+.orbit-theme-light .icon-purple,
+.orbit-theme-light .icon-cyan,
+.orbit-theme-light .icon-teal,
+.orbit-theme-light .icon-pink,
+.orbit-theme-light .icon-amber,
+.orbit-theme-light .icon-indigo,
+.orbit-theme-light .icon-lime,
+.orbit-theme-light .empty-icon,
+.orbit-theme-light .bstatus-delivery,
+.orbit-theme-light .ai-input-card,
+.orbit-theme-light .btn-primary,
+.orbit-theme-light .action-btn:hover,
+.orbit-theme-light .btn-action:hover,
+.orbit-theme-light .btn-ai:hover,
+.orbit-theme-light .btn-deep:hover,
+.orbit-theme-light .ad-critical,
+.orbit-theme-light .td-executing {
+  box-shadow: none !important;
+}
+
+/* Cards — cream bg, warm shadow */
+.orbit-theme-light .card,
+.orbit-theme-light .stat-card,
+.orbit-theme-light .ai-card,
+.orbit-theme-light .config-card,
+.orbit-theme-light .summary-kpi,
+.orbit-theme-light .briefing-card,
+.orbit-theme-light .kpi-card,
+.orbit-theme-light .ai-result-card,
+.orbit-theme-light .deep-result-card,
+.orbit-theme-light .action-card {
+  background: #faf9f5 !important;
+  border-color: #e2e0d8 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Stat cards — terracotta / warm border-top */
+.orbit-theme-light .stat-card.stat-cyan,
+.orbit-theme-light .stat-card.stat-blue,
+.orbit-theme-light .stat-card.stat-blue2 { border-top-color: #c96442 !important; }
+.orbit-theme-light .stat-card.stat-green,
+.orbit-theme-light .stat-card.stat-teal,
+.orbit-theme-light .stat-card.stat-lime { border-top-color: #8ca06f !important; }
+.orbit-theme-light .stat-card.stat-orange,
+.orbit-theme-light .stat-card.stat-amber,
+.orbit-theme-light .stat-card.stat-yellow { border-top-color: #d97757 !important; }
+.orbit-theme-light .stat-card.stat-red,
+.orbit-theme-light .stat-card.stat-coral,
+.orbit-theme-light .stat-card.stat-pink { border-top-color: #ef4444 !important; }
+.orbit-theme-light .stat-card.stat-purple,
+.orbit-theme-light .stat-card.stat-indigo { border-top-color: #9c87f5 !important; }
+
+/* AI cards — terracotta left accent */
+.orbit-theme-light .ai-card {
+  border-color: #e2e0d8 !important;
+  background: #faf9f5 !important;
+  border-left: 3px solid #d97757 !important;
+}
+.orbit-theme-light .ai-insights-card,
+.orbit-theme-light .ai-summary-card,
+.orbit-theme-light .ai-maint-card,
+.orbit-theme-light .ai-dispatch-card {
+  background: #faf9f5 !important;
+  border-color: #e2e0d8 !important;
+}
+.orbit-theme-light .ai-card-glow {
+  border-color: #c3c0b6 !important;
+  background: rgba(217, 119, 87, 0.04) !important;
+}
+
+/* AI pulse dot — static, terracotta, no animation */
+.orbit-theme-light .ai-pulse-dot {
+  background: #d97757 !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* AI badge & suggestion — terracotta */
+.orbit-theme-light .ai-badge,
+.orbit-theme-light .ai-label {
+  background: rgba(217, 119, 87, 0.1) !important;
+  color: #c96442 !important;
+}
+.orbit-theme-light .suggestion-num {
+  background: rgba(217, 119, 87, 0.1) !important;
+  color: #c96442 !important;
+}
+.orbit-theme-light .suggestion-station { color: #d97757 !important; }
+
+/* Table — warm */
+.orbit-theme-light .el-table td.el-table__cell {
+  color: #1b1b19 !important;
+}
+
+/* Badges — Claude palette backgrounds */
+.orbit-theme-light .badge-red { background: rgba(239, 68, 68, 0.1) !important; color: #ef4444 !important; }
+.orbit-theme-light .badge-yellow,
+.orbit-theme-light .badge-orange,
+.orbit-theme-light .badge-amber { background: rgba(217, 119, 87, 0.1) !important; color: #d97757 !important; }
+.orbit-theme-light .badge-blue,
+.orbit-theme-light .badge-indigo { background: rgba(156, 135, 245, 0.1) !important; color: #7c6cf0 !important; }
+.orbit-theme-light .badge-green,
+.orbit-theme-light .badge-teal,
+.orbit-theme-light .badge-lime { background: rgba(140, 160, 111, 0.1) !important; color: #6e8b5e !important; }
+.orbit-theme-light .badge-purple { background: rgba(156, 135, 245, 0.1) !important; color: #9c87f5 !important; }
+.orbit-theme-light .badge-pink { background: rgba(239, 68, 68, 0.1) !important; color: #ef4444 !important; }
+
+/* Icon classes — warm muted backgrounds */
+.orbit-theme-light .icon-blue,
+.orbit-theme-light .icon-purple,
+.orbit-theme-light .icon-green,
+.orbit-theme-light .icon-orange,
+.orbit-theme-light .icon-red,
+.orbit-theme-light .icon-cyan,
+.orbit-theme-light .icon-teal,
+.orbit-theme-light .icon-pink,
+.orbit-theme-light .icon-amber,
+.orbit-theme-light .icon-indigo,
+.orbit-theme-light .icon-lime {
+  background: rgba(217, 119, 87, 0.08) !important;
+}
+.orbit-theme-light .icon-blue,
+.orbit-theme-light .icon-indigo { color: #c96442 !important; }
+.orbit-theme-light .icon-green,
+.orbit-theme-light .icon-teal,
+.orbit-theme-light .icon-lime { color: #8ca06f !important; }
+.orbit-theme-light .icon-orange,
+.orbit-theme-light .icon-amber,
+.orbit-theme-light .icon-yellow { color: #d97757 !important; }
+.orbit-theme-light .icon-red,
+.orbit-theme-light .icon-coral,
+.orbit-theme-light .icon-pink { color: #ef4444 !important; }
+.orbit-theme-light .icon-purple { color: #9c87f5 !important; }
+.orbit-theme-light .icon-cyan { color: #c96442 !important; }
+
+/* Pulse dots — Claude solid, no glow */
+.orbit-theme-light .dot-info { background: #c96442 !important; }
+.orbit-theme-light .dot-success { background: #8ca06f !important; }
+.orbit-theme-light .dot-warning { background: #d97757 !important; }
+.orbit-theme-light .dot-danger { background: #ef4444 !important; }
+.orbit-theme-light .dot-teal { background: #6e8b5e !important; }
+.orbit-theme-light .dot-pink { background: #ef4444 !important; }
+.orbit-theme-light .dot-amber { background: #d97757 !important; }
+
+/* Briefing cards — Claude cream */
+.orbit-theme-light .briefing-card {
+  border-color: #e2e0d8 !important;
+  background: #faf9f5 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.orbit-theme-light .briefing-card:hover {
+  border-color: #c3c0b6 !important;
+}
+
+/* KPI cards — Claude cream */
+.orbit-theme-light .kpi-card {
+  border-color: #e2e0d8 !important;
+  background: #faf9f5 !important;
+}
+.orbit-theme-light .kpi-card:hover {
+  border-color: #c3c0b6 !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.orbit-theme-light .kpi-trend.up { color: #8ca06f !important; }
+.orbit-theme-light .kpi-trend.down { color: #ef4444 !important; }
+
+/* Action badge — terracotta */
+.orbit-theme-light .action-badge {
+  background: rgba(239, 68, 68, 0.1) !important;
+  color: #ef4444 !important;
+}
+
+/* Dispatch colors — Claude */
+.orbit-theme-light .dispatch-vehicle { color: #c96442 !important; }
+.orbit-theme-light .dispatch-task { color: #8ca06f !important; }
+.orbit-theme-light .dispatch-warn { color: #d97757 !important; background: rgba(217, 119, 87, 0.1) !important; }
+.orbit-theme-light .dispatch-empty-icon { color: #8ca06f !important; }
+
+/* Notification bell — terracotta */
+.orbit-theme-light .notification-bell.has-alerts {
+  border-color: rgba(217, 119, 87, 0.3) !important;
+  color: #c96442 !important;
+}
+
+/* AI alert — Claude */
+.orbit-theme-light .ai-alert-item.unread {
+  background: rgba(217, 119, 87, 0.04) !important;
+}
+.orbit-theme-light .ai-alert-footer {
+  color: #d97757 !important;
+  border-color: #e2e0d8 !important;
+}
+
+/* List items — Claude cream */
+.orbit-theme-light .insight-item,
+.orbit-theme-light .action-item,
+.orbit-theme-light .dispatch-item {
+  border-color: #e2e0d8 !important;
+  background: #faf9f5 !important;
+}
+
+/* Task flow icons — Claude */
+.orbit-theme-light .tfc-pending { background: rgba(217, 119, 87, 0.1) !important; }
+.orbit-theme-light .tfc-confirmed { background: rgba(156, 135, 245, 0.1) !important; }
+.orbit-theme-light .tfc-executing { background: rgba(140, 160, 111, 0.1) !important; }
+.orbit-theme-light .tfc-completed { background: rgba(110, 109, 104, 0.1) !important; }
+.orbit-theme-light .tfc-cancelled { background: rgba(239, 68, 68, 0.1) !important; }
+
+/* Alert rows — Claude */
+.orbit-theme-light .ar-critical { background: rgba(239, 68, 68, 0.06) !important; }
+.orbit-theme-light .ar-warning { background: rgba(217, 119, 87, 0.06) !important; }
+.orbit-theme-light .ar-info { background: rgba(217, 119, 87, 0.04) !important; }
+
+/* Rank bar — terracotta gradient */
+.orbit-theme-light .rank-bar-fill {
+  background: linear-gradient(90deg, #d97757, #9c87f5) !important;
+}
+
+/* Status tags — Claude */
+.orbit-theme-light .status-tag.standby { background: rgba(140, 160, 111, 0.08) !important; }
+.orbit-theme-light .status-tag.delivery { background: rgba(201, 100, 66, 0.08) !important; }
+.orbit-theme-light .status-tag.charging { background: rgba(217, 119, 87, 0.08) !important; }
+.orbit-theme-light .status-tag.fault { background: rgba(239, 68, 68, 0.08) !important; }
+
+/* Summary KPI */
+.orbit-theme-light .summary-kpi { border-color: #e2e0d8 !important; }
+
+/* AI suggestion row */
+.orbit-theme-light .ai-suggestion-row {
+  border-color: #e2e0d8 !important;
+  background: rgba(217, 119, 87, 0.03) !important;
+}
+
+/* Batch bar */
+.orbit-theme-light .batch-bar { border-color: #e2e0d8 !important; }
+
+/* Result cards */
+.orbit-theme-light .ai-result-card,
+.orbit-theme-light .deep-result-card {
+  border-color: #e2e0d8 !important;
+  background: #faf9f5 !important;
+}
+
+/* Action card */
+.orbit-theme-light .action-card {
+  border-color: #e2e0d8 !important;
+  background: #ebebeb !important;
+}
+
+/* Button primary — terracotta flat */
+.orbit-theme-light .btn-primary {
+  box-shadow: none !important;
+}
+
+/* Action buttons — no glow */
+.orbit-theme-light .action-btn:hover,
+.orbit-theme-light .btn-action:hover,
+.orbit-theme-light .btn-ai:hover,
+.orbit-theme-light .btn-deep:hover {
+  box-shadow: none !important;
+}
+
+/* AI input card */
+.orbit-theme-light .ai-input-card { box-shadow: none !important; }
+
+/* Delivery status */
+.orbit-theme-light .bstatus-delivery { box-shadow: none !important; }
+
+/* Empty state icon */
+.orbit-theme-light .empty-icon { box-shadow: none !important; }
+
+/* Map markers — cream border */
+.orbit-theme-light .vehicle-marker .marker-dot { border-color: #faf9f5 !important; }
+
+/* ─── GlassCard — glassmorphism ─── */
+.orbit-theme-light .glass-card {
+  backdrop-filter: blur(12px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2) !important;
+}
+.orbit-theme-light .glass-card.interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md) !important;
+  border-color: #c3c0b6 !important;
+}
+
+/* ─── Status bar — no glow ─── */
+.orbit-theme-light .status-bar.success,
+.orbit-theme-light .status-bar.warning,
+.orbit-theme-light .status-bar.danger,
+.orbit-theme-light .status-bar.info,
+.orbit-theme-light .status-bar.accent {
+  box-shadow: none !important;
+}
+
+/* ─── OrbitButton — terracotta primary ─── */
+.orbit-theme-light .orbit-btn--primary {
+  box-shadow: none !important;
+  background: #d97757 !important;
+  color: #faf9f5 !important;
+}
+.orbit-theme-light .orbit-btn--primary:hover {
+  box-shadow: none !important;
+  transform: translateY(0);
+  background: #c96442 !important;
+}
+.orbit-theme-light .orbit-btn--secondary {
+  background: #e9e6dc !important;
+  border: 1px solid #c3c0b6 !important;
+  color: #1b1b19 !important;
+}
+.orbit-theme-light .orbit-btn--ghost {
+  border: 1px solid #e2e0d8 !important;
+  color: #3d3d3a !important;
+}
+.orbit-theme-light .orbit-btn--ghost:hover {
+  background: rgba(217, 119, 87, 0.08) !important;
+}
+
+/* ─── StatCard — Claude cream ─── */
+.orbit-theme-light .stat-card {
+  background: #faf9f5 !important;
+  border: 1px solid #e2e0d8 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.orbit-theme-light .stat-card.interactive:hover {
+  transform: none;
+  border-color: #c3c0b6 !important;
+}
+
+/* ─── Sidebar & Topbar — glassmorphism ─── */
+.orbit-theme-light .sidebar {
+  background: rgba(235, 235, 235, 0.7) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+}
+.orbit-theme-light .topbar {
+  background: rgba(245, 244, 238, 0.7) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+}
+
+/* ─── Element Plus primary button — terracotta ─── */
+.orbit-theme-light .el-button--primary {
+  box-shadow: none !important;
+  background: #d97757 !important;
+  color: #faf9f5 !important;
+}
+.orbit-theme-light .el-button--primary:hover {
+  box-shadow: none !important;
+  transform: none;
+  background: #c96442 !important;
+}
+
+/* ─── Element Plus dialog — glassmorphism ─── */
+.orbit-theme-light .el-dialog {
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+  background: rgba(250, 249, 245, 0.85) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.orbit-theme-light .el-select-dropdown,
+.orbit-theme-light .el-popper.is-light {
+  backdrop-filter: blur(16px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
+  background: rgba(250, 249, 245, 0.85) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.orbit-theme-light .el-message-box {
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+  background: rgba(250, 249, 245, 0.85) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.orbit-theme-light .el-message {
+  backdrop-filter: blur(16px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
+  background: rgba(250, 249, 245, 0.85) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.orbit-theme-light .el-tooltip__popper {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  background: rgba(27, 27, 25, 0.85) !important;
+  color: #faf9f5 !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.orbit-theme-light .el-loading-mask {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  background: rgba(245, 244, 238, 0.8) !important;
+}
+
+/* ─── DashboardLayout Sidebar — Claude warm glassmorphism ─── */
+.orbit-theme-light .sidebar {
+  background: rgba(235, 235, 235, 0.7) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+}
+.orbit-theme-light .sidebar-header {
+  border-bottom-color: #e2e0d8 !important;
+}
+.orbit-theme-light .sidebar-overlay {
+  background: rgba(27, 27, 25, 0.3) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+/* ─── DashboardLayout Top Header — Claude warm glassmorphism ─── */
+.orbit-theme-light .top-header {
+  background: rgba(245, 244, 238, 0.7) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+  border-bottom-color: #e2e0d8 !important;
+}
+
+/* ─── AI Search Box — terracotta ─── */
+.orbit-theme-light .ai-search-icon { color: #d97757 !important; }
+.orbit-theme-light .ai-search-input:focus {
+  border-color: #c3c0b6 !important;
+  box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.15) !important;
+}
+.orbit-theme-light .ai-search-spinner { border-top-color: #d97757 !important; }
+
+/* ─── Chat Quick Actions — Claude ─── */
+.orbit-theme-light .quick-btn {
+  border-color: #e2e0d8 !important;
+  background: #ebebeb !important;
+  color: #3d3d3a !important;
+}
+.orbit-theme-light .quick-btn:hover {
+  border-color: #c3c0b6 !important;
+  color: #1b1b19 !important;
+  background: rgba(217, 119, 87, 0.08) !important;
+}
+
+/* ─── Chat Messages — Claude ─── */
+.orbit-theme-light .chat-msg.assistant .chat-msg-avatar {
+  background: rgba(217, 119, 87, 0.15) !important;
+  color: #d97757 !important;
+}
+.orbit-theme-light .chat-msg.user .chat-msg-avatar { background: #1b1b19 !important; }
+.orbit-theme-light .chat-msg.user .chat-msg-text {
+  background: rgba(217, 119, 87, 0.85) !important;
+  color: #faf9f5 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+.orbit-theme-light .chat-msg.assistant .chat-msg-text,
+.orbit-theme-light .chat-msg-html {
+  background: rgba(250, 249, 245, 0.7) !important;
+  color: #1b1b19 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* ─── Chat Action — Claude ─── */
+.orbit-theme-light .chat-action-item {
+  background: rgba(217, 119, 87, 0.04) !important;
+  border-color: #e2e0d8 !important;
+}
+.orbit-theme-light .action-exec-btn {
+  border-color: rgba(140, 160, 111, 0.3) !important;
+  background: rgba(140, 160, 111, 0.08) !important;
+  color: #8ca06f !important;
+}
+.orbit-theme-light .action-exec-btn:hover { background: rgba(140, 160, 111, 0.15) !important; }
+
+/* ─── Chat Input Bar — Claude ─── */
+.orbit-theme-light .chat-send-btn {
+  background: #d97757 !important;
+}
+.orbit-theme-light .chat-input-field:focus { border-color: #c3c0b6 !important; }
+.orbit-theme-light .chat-stop-btn:hover { border-color: #ef4444 !important; color: #ef4444 !important; background: rgba(239, 68, 68, 0.08) !important; }
+.orbit-theme-light .chat-history-btn:hover { border-color: #c3c0b6 !important; color: #d97757 !important; background: rgba(217, 119, 87, 0.08) !important; }
+
+/* ─── Header Badge Online — Claude green ─── */
+.orbit-theme-light .header-badge.online {
+  background: rgba(140, 160, 111, 0.12) !important;
+  color: #8ca06f !important;
+  border-color: rgba(140, 160, 111, 0.2) !important;
+}
+
+/* ─── Notification Badge — terracotta ─── */
+.orbit-theme-light .notification-bell.has-alerts {
+  border-color: rgba(217, 119, 87, 0.3) !important;
+  color: #d97757 !important;
+  animation: none !important;
+}
+.orbit-theme-light .notification-badge {
+  background: #d97757 !important;
+}
+
+/* ─── Theme Toggle — warm, no glow ─── */
+.orbit-theme-light .theme-toggle:hover {
+  box-shadow: none !important;
+  color: #d97757 !important;
+  border-color: #c3c0b6 !important;
+}
+
+/* ─── User Avatar — terracotta ─── */
+.orbit-theme-light .user-avatar { background: #d97757 !important; }
+
+/* ─── Offline Banner — Claude ─── */
+.orbit-theme-light .offline-banner {
+  background: rgba(217, 119, 87, 0.08) !important;
+  border-color: rgba(217, 119, 87, 0.2) !important;
+  color: #c96442 !important;
+}
+
+/* ─── Content Area — Claude warm ─── */
+.orbit-theme-light .content-area {
+  background: #f5f4ee !important;
+}
+
+/* ─── AI Alert Popover — Claude ─── */
+.orbit-theme-light .ai-alert-mark-all { color: #d97757 !important; }
+.orbit-theme-light .ai-alert-item.level-critical { border-left-color: #ef4444 !important; }
+.orbit-theme-light .ai-alert-item.level-warning { border-left-color: #d97757 !important; }
+.orbit-theme-light .ai-alert-item.level-info { border-left-color: #c96442 !important; }
+.orbit-theme-light .ai-alert-dot.dot-critical { background: #ef4444 !important; }
+.orbit-theme-light .ai-alert-dot.dot-warning { background: #d97757 !important; }
+.orbit-theme-light .ai-alert-dot.dot-info { background: #c96442 !important; }
+.orbit-theme-light .ai-alert-footer { color: #d97757 !important; border-color: #e2e0d8 !important; }
+
+/* ─── Recent Section — Claude ─── */
+.orbit-theme-light .recent-section { border-top-color: #e2e0d8 !important; }
+.orbit-theme-light .recent-item:hover { background: rgba(217, 119, 87, 0.06) !important; }
+
+/* ─── Sidebar Menu Active — terracotta ─── */
+.orbit-theme-light .el-menu-item.is-active {
+  background: rgba(217, 119, 87, 0.08) !important;
+  color: #c96442 !important;
+  border-right-color: #d97757 !important;
+}
+
+/* ─── Global Sci-Fi Effects ─── */
+@keyframes neonPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.06; }
+}
+
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(0, 212, 255, 0.15); }
+  50% { border-color: rgba(0, 212, 255, 0.4); }
+}
+
+/* ═══ AI Demo Cards ═══ */
+.ai-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(185, 79, 255, 0.15);
+  color: #b94fff;
+  margin-left: 8px;
+}
+.ai-badge-real {
+  background: rgba(0, 212, 255, 0.15);
+  color: #00d4ff;
+}
+
+/* Health Demo Grid */
+.ai-health-demo, .ai-analysis-demo {
+  padding: 16px;
+}
+.health-demo-grid, .analysis-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.health-demo-card, .analysis-demo-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.health-demo-card:hover, .analysis-demo-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+.demo-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.demo-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+.demo-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.demo-desc {
+  font-size: 11px;
+  color: var(--text-disabled);
+}
+
+/* Dispatch Visual */
+.ai-dispatch-visual {
+  padding: 16px;
+}
+.dispatch-summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(0, 255, 136, 0.08);
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.summary-icon {
+  font-size: 18px;
+}
+.summary-text {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.dispatch-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+.dispatch-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.vehicle-tag, .task-tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.vehicle-tag {
+  background: rgba(0, 212, 255, 0.12);
+  color: #00d4ff;
+}
+.task-tag {
+  background: rgba(185, 79, 255, 0.12);
+  color: #b94fff;
+}
+.dispatch-arrow {
+  color: var(--text-tertiary);
+  font-size: 16px;
+}
+.dispatch-reason {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.dispatch-warnings {
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(255, 149, 0, 0.08);
+  border: 1px solid rgba(255, 149, 0, 0.2);
+  border-radius: 8px;
+}
+.warning-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff9500;
+  margin-bottom: 8px;
+}
+.warning-item {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .health-demo-grid, .analysis-demo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
